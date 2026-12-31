@@ -1,3 +1,4 @@
+import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {useEffect,useRef,useState} from 'react';
 import {AnimatePresence,MotionConfig,motion} from 'framer-motion';
@@ -63,13 +64,13 @@ function App(){
   useEffect(()=>{if(!playing)return;let id,last=performance.now();
     const tick=now=>{const d=now-last;last=now;setP(v=>Math.min(1,v+d/(s.time||5500)));id=requestAnimationFrame(tick)};
     id=requestAnimationFrame(tick);return()=>cancelAnimationFrame(id)},[playing,i,run]);
-  useEffect(()=>{if(p>=1&&!s.end)go(i+1)},[p]);
+  useEffect(()=>{if(p>=1&&!s.end&&i<slides.length-1)go(i+1)},[p,i,s.end]);
   const Body=s.body, look=looks[s.type];
   return <MotionConfig reducedMotion="user"><div className="phone-frame">
     <audio ref={musicRef} src="/atlasaudio-love-636502.mp3" autoPlay loop preload="auto" />
     <Fx type={s.type}/>
     <div className="progress-bar">{slides.map((_,k)=><div key={k} className="progress-seg"><div className="progress-fill" style={{width:`${k<i?100:k===i?p*100:0}%`}}/></div>)}</div>
-    <div className="tap-zones"><div className="tap-left" onClick={()=>go(i-1)}/><div className="tap-right" onClick={()=>go(i+1)}/></div>
+    <div className="tap-zones" aria-hidden="true"><div className="tap-left" onClick={()=>go(i-1)}/><div className="tap-right" onClick={()=>go(i+1)}/></div>
     <div className="slides"><AnimatePresence mode="wait">
       <motion.section key={i} className="slide" initial="enter" animate="show" exit="exit"
         variants={{enter:look.enter,show:{opacity:1,x:0,y:0,scale:1,rotateY:0,filter:'blur(0px)',transition:{duration:.7,ease,staggerChildren:.2,delayChildren:.15}},exit:{...look.exit,transition:{duration:.4}}}}>

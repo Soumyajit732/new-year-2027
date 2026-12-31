@@ -1,3 +1,4 @@
+import React from 'react';
 import {useEffect,useRef} from 'react';
 const R=Math.random, C=['#f7c96e','#ff8fb1','#fff','#c792ea'];
 export default function Fx({type}){
